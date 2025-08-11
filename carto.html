@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="pink">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplicaciones | The City Creatives</title>
+    <link rel="shortcut icon" href="img3/logo.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- VARIABLES DE COLOR PARA LOS TEMAS --- */
+        :root, [data-theme="pink"] {
+          --primary-color: #7e008a; --hover-color: #ae00b4; --background-color: #0c0a14; --text-color: #fff; --navbar-bg: #1a1821;
+          --glow-color-1: rgba(216, 49, 231, 0.4); --glow-color-2: rgba(255, 20, 147, 0.3); --icon-filter: none;
+          --particle-color: rgba(216, 49, 231, 0.5);
+        }
+        [data-theme="dark"] {
+          --primary-color: #8A2BE2; --hover-color: #9932CC; --background-color: #0d0d0d; --text-color: #e0e0e0; --navbar-bg: #1c1c1c;
+          --glow-color-1: rgba(138, 43, 226, 0.4); --glow-color-2: rgba(153, 50, 204, 0.3); --icon-filter: none;
+          --particle-color: rgba(138, 43, 226, 0.5);
+        }
+        [data-theme="light"] {
+            --primary-color: #6a0070; --hover-color: #8a2be2; --background-color: #f4f4f4; --text-color: #333; --navbar-bg: #ffffff;
+            --glow-color-1: rgba(138, 43, 226, 0.2); --glow-color-2: rgba(126, 0, 138, 0.15); --icon-filter: invert(1);
+            --particle-color: rgba(138, 43, 226, 0.3);
+        }
+        [data-theme="cyber"] {
+          --primary-color: #00e5ff; --hover-color: #6ffff; --background-color: #0f0f18; --text-color: #e0e0e0; --navbar-bg: #1a1821;
+          --glow-color-1: rgba(0, 229, 255, 0.4); --glow-color-2: rgba(0, 106, 255, 0.3); --icon-filter: none;
+          --particle-color: rgba(0, 229, 255, 0.5);
+        }
+        [data-theme="sunset"] {
+          --primary-color: #ff4500; --hover-color: #ff6347; --background-color: #1a0f00; --text-color: #f5f5f5; --navbar-bg: #2c1e0a;
+          --glow-color-1: rgba(255, 69, 0, 0.4); --glow-color-2: rgba(255, 140, 0, 0.3); --icon-filter: none;
+          --particle-color: rgba(255, 100, 0, 0.5);
+        }
+
+        /* --- ESTILOS BASE Y FUENTE --- */
+        body {
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-color);
+            margin: 0;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+        
+        /* --- NUEVA ANIMACIÓN DE PARTÍCULAS --- */
+        .particle-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2; pointer-events: none; overflow: hidden;
+        }
+        @keyframes rise {
+            from { transform: translateY(0); }
+            to { transform: translateY(-100vh); }
+        }
+        .particles {
+            position: absolute; width: 2px; height: 2px; background: transparent;
+            border-radius: 50%; animation: rise 40s linear infinite; top: 100vh;
+            box-shadow: 
+                19vw 17vh 2px var(--particle-color), 8vw 6vh 3px var(--particle-color), 73vw 8vh 3px var(--particle-color), 
+                56vw 33vh 2px var(--particle-color), 11vw 80vh 3px var(--particle-color), 83vw 22vh 2px var(--particle-color), 
+                40vw 61vh 2px var(--particle-color), 92vw 35vh 3px var(--particle-color), 68vw 15vh 3px var(--particle-color), 
+                3vw 4vh 3px var(--particle-color), 26vw 25vh 2px var(--particle-color), 99vw 2vh 2px var(--particle-color), 
+                33vw 89vh 3px var(--particle-color), 51vw 29vh 3px var(--particle-color), 6vw 42vh 2px var(--particle-color), 
+                88vw 94vh 3px var(--particle-color), 21vw 82vh 2px var(--particle-color), 49vw 70vh 3px var(--particle-color), 
+                78vw 53vh 2px var(--particle-color), 95vw 84vh 2px var(--particle-color), 15vw 52vh 2px var(--particle-color), 
+                44vw 9vh 3px var(--particle-color), 38vw 48vh 3px var(--particle-color), 63vw 72vh 2px var(--particle-color), 
+                81vw 98vh 3px var(--particle-color), 2vw 91vh 2px var(--particle-color), 52vw 12vh 3px var(--particle-color), 
+                77vw 28vh 2px var(--particle-color), 90vw 63vh 3px var(--particle-color), 23vw 38vh 2px var(--particle-color),
+                1vw 99vh 2px var(--particle-color), 30vw 55vh 3px var(--particle-color), 60vw 5vh 2px var(--particle-color),
+                80vw 45vh 3px var(--particle-color), 98vw 58vh 2px var(--particle-color), 42vw 88vh 3px var(--particle-color),
+                18vw 23vh 2px var(--particle-color), 7vw 69vh 3px var(--particle-color), 50vw 40vh 2px var(--particle-color);
+        }
+        #particles2 {
+            animation-delay: -20s;
+        }
+
+        /* --- FONDO ANIMADO --- */
+        body::before, body::after {
+            content: ''; position: fixed; top: 0; left: 0; width: 100%;
+            height: 100%; z-index: -1; pointer-events: none; will-change: transform, opacity;
+        }
+        body::before {
+            background: radial-gradient(circle at 20% 100%, var(--glow-color-1) 0%, rgba(12, 10, 20, 0) 55%);
+            width: 160vmax; height: 160vmax; top: 20vmax; left: -30vmax;
+            animation: moveGlowPinkUp1 45s linear infinite alternate;
+        }
+        body::after {
+            background: radial-gradient(circle at 80% 100%, var(--glow-color-2) 0%, rgba(12, 10, 20, 0) 60%);
+            width: 130vmax; height: 130vmax; top: 30vmax; right: -30vmax;
+            animation: moveGlowPinkUp2 38s linear infinite alternate-reverse;
+        }
+        @keyframes moveGlowPinkUp1 { from { transform: translate(0, 0) scale(1); opacity: 0.7; } to { transform: translate(-15vw, -70vh) scale(1.1); opacity: 0.9; } }
+        @keyframes moveGlowPinkUp2 { from { transform: translate(0, 0) scale(1); opacity: 0.6; } to { transform: translate(10vw, -60vh) scale(1.05); opacity: 0.8; } }
+
+        /* --- NAVEGACIÓN --- */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center; background-color: var(--navbar-bg);
+            border-radius: 40px; width: 95%; margin: 1rem auto; padding: 0.5rem 1.5rem; position: relative;
+            z-index: 20; box-shadow: 0 4px 10px rgba(0,0,0,0.3); flex-wrap: wrap; gap: 1rem;
+        }
+        .logo-link { display: flex; align-items: center; flex-shrink: 0; }
+        .logo-small { height: 60px; transition: transform 0.3s; }
+        .logo-small:hover { transform: scale(1.1); }
+        .nav-links-group { display: flex; gap: 1.5rem; align-items: center; flex-grow: 1; justify-content: center; flex-wrap: wrap; }
+        .nav-buttons-group { display: flex; gap: 0.8rem; align-items: center; flex-shrink: 0; flex-wrap: wrap; justify-content: center; }
+        .nav-link { color: var(--text-color); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s; position: relative; padding: 5px 0; font-size: 1.1em; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 0; background-color: var(--primary-color); transition: width 0.3s; }
+        .nav-link:hover::after { width: 100%; }
+        .nav-link:hover { color: var(--hover-color); }
+        .icon-img { width: 24px; height: 24px; filter: var(--icon-filter); transition: filter 0.4s ease; }
+        .nav-icon-btn { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background-color: transparent; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 50%; cursor: pointer; transition: all 0.3s ease; padding: 0; text-decoration: none; }
+        .nav-icon-btn:hover { border-color: #fff; background-color: rgba(255, 255, 255, 0.1); box-shadow: 0 0 8px var(--hover-color); transform: translateY(-2px); }
+        .nav-icon-btn img { width: 22px; height: 22px; filter: var(--icon-filter); transition: filter 0.4s ease; }
+        .whitelist-btn { display: flex; align-items: center; background-color: transparent; color: var(--text-color); border: 1px solid var(--primary-color); border-radius: 50px; padding: 0.5rem 1.5rem; cursor: pointer; transition: all 0.3s ease; text-decoration: none; font-size: 1rem; }
+        .whitelist-btn:hover { background-color: var(--primary-color); color: #fff; box-shadow: 0 0 10px var(--primary-color); }
+        
+        /* --- ESTILOS PRINCIPALES DE LA PÁGINA --- */
+        .main-content {
+            min-height: calc(100vh - 90px);
+            display: flex; flex-direction: column; align-items: center;
+            padding: 2rem; position: relative; z-index: 1;
+            background-color: rgba(12, 10, 20, 0.3);
+            backdrop-filter: blur(3px);
+        }
+        .page-title {
+            font-size: 3rem; font-weight: 800; letter-spacing: 0.5rem; text-transform: uppercase;
+            color: var(--text-color); margin-bottom: 3rem;
+            text-shadow: 0 0 15px var(--glow-color-1);
+        }
+        .cards-container {
+            display: flex; justify-content: center; align-items: center;
+            gap: 0.5rem; width: 100%; max-width: 1200px;
+            perspective: 1500px; margin-bottom: 2rem;
+        }
+        .card {
+            position: relative; height: 65vh; min-height: 450px; width: 100px;
+            border-radius: 1rem; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1); filter: grayscale(100%) brightness(0.9);
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            text-decoration: none; color: white; flex-shrink: 0;
+        }
+        .card-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: -1; }
+        #card-policia .card-image { object-position: 55% center; }
+        .card-title {
+            position: absolute; bottom: 1.5rem; left: 1.5rem; font-size: 1.5rem; font-weight: 700;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.8); opacity: 0; transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .cards-container:hover .card { filter: grayscale(100%) brightness(0.6); }
+        .cards-container .card:hover {
+            width: 350px; filter: grayscale(0%) brightness(1); transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        }
+        .cards-container .card:hover .card-title { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 900px) {
+            .page-title { font-size: 2rem; letter-spacing: 0.2rem; margin-bottom: 2rem; }
+            .cards-container { flex-direction: column; gap: 1.5rem; align-items: stretch; }
+            .card { width: auto; height: 150px; min-height: 150px; }
+            .cards-container .card:hover { height: 250px; width: auto; }
+            .card-title { opacity: 1; transform: translateY(0); font-size: 1.2rem; bottom: 1rem; left: 1rem; }
+        }
+    </style>
+</head>
+<body class="flex flex-col">
+    <!-- Contenedor de Partículas (NUEVO) -->
+    <div class="particle-container">
+        <div class="particles" id="particles1"></div>
+        <div class="particles" id="particles2"></div>
+    </div>
+
+    <!-- Barra de Navegación -->
+    <nav class="navbar">
+        <a href="index.html" class="logo-link">
+            <img src="img3/logo.png" alt="Creativos RP Logo" class="logo-small">
+        </a>
+        <div class="nav-links-group">
+            <a href="index.html" class="nav-link">
+                <img src="img3/1.png" alt="Icono Inicio" class="icon-img">Inicio
+            </a>
+            <a href="carto.html" class="nav-link">
+                <img src="img3/2.png" alt="Icono Aplicaciones" class="icon-img">Aplicaciones
+            </a>
+        </div>
+        <div class="nav-buttons-group">
+            <!-- BOTÓN DE CAMBIO DE COLOR AÑADIDO -->
+            <button id="color-switcher-btn" class="nav-icon-btn" title="Cambiar Tema">
+                <img src="https://api.iconify.design/ion:color-palette.svg?color=white" alt="Color"/>
+            </button>
+            <a href="https://discord.gg/yefznYSch3" target="_blank" class="nav-icon-btn" rel="noopener noreferrer" aria-label="Únete a Discord">
+                <img src="https://api.iconify.design/ic:baseline-discord.svg?color=white" alt="Discord Icon">
+            </a>
+            <a href="preguntas wl.html" class="whitelist-btn">Whitelist Entrada</a>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        <h1 class="page-title">Aplicaciones</h1>
+
+        <div class="cards-container">
+            <a href="pregunta policial.html" class="card" id="card-policia">
+                <img src="img3/img-police.png" alt="Personaje Policía" class="card-image">
+                <h2 class="card-title">Policía</h2>
+            </a>
+            <a href="pregunta medicio.html" class="card" id="card-medico">
+                <img src="img3/img medico.png" alt="Personaje Médico" class="card-image">
+                <h2 class="card-title">Médico</h2>
+            </a>
+            <a href="preguntas wl.html" class="card" id="card-whitelist">
+                <img src="img3/WLL.png" alt="Personaje Whitelist" class="card-image">
+                <h2 class="card-title">Whitelist</h2>
+            </a>
+            <a href="preguntas soporte.html" class="card" id="card-staff">
+                <img src="img3/img staff.png" alt="Personaje Staff" class="card-image">
+                <h2 class="card-title">Staff</h2>
+            </a>
+        </div>
+    </main>
+    
+    <!-- SCRIPT PARA CAMBIO DE TEMA -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const colorSwitcher = document.getElementById('color-switcher-btn');
+            const themes = ['pink', 'dark', 'light', 'cyber', 'sunset'];
+            let currentThemeIndex = 0;
+
+            // Opcional: Recuperar el último tema del localStorage
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme && themes.includes(savedTheme)) {
+                currentThemeIndex = themes.indexOf(savedTheme);
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            }
+
+            colorSwitcher.addEventListener('click', () => {
+                currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+                const newTheme = themes[currentThemeIndex];
+                document.documentElement.setAttribute('data-theme', newTheme);
+                // Opcional: Guardar el tema en localStorage para persistencia
+                localStorage.setItem('theme', newTheme);
+            });
+        });
+    </script>
+</body>
+</html>

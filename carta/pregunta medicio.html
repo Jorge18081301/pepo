@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="pink">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Postulación EMS | The City Creatives</title>
+    <link rel="shortcut icon" href="img3/logo.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        /* --- VARIABLES DE COLOR PARA LOS TEMAS --- */
+        :root, [data-theme="pink"] {
+          --primary-color: #7e008a; --hover-color: #ae00b4; --background-color: #000; --text-color: #fff; --navbar-bg: #1a1821;
+          --input-bg: #1a202c; --input-border: #2d3748; --input-focus-border: #7e008a; --input-focus-shadow: rgba(126, 0, 138, 0.4);
+          --container-bg: rgba(10, 10, 15, 0.85); --text-muted: #a0aec0; --icon-filter: none;
+        }
+        [data-theme="dark"] {
+          --primary-color: #8A2BE2; --hover-color: #9932CC; --background-color: #0d0d0d; --text-color: #e0e0e0; --navbar-bg: #1c1c1c;
+          --input-bg: #1a202c; --input-border: #2d3748; --input-focus-border: #8A2BE2; --input-focus-shadow: rgba(138, 43, 226, 0.4);
+          --container-bg: rgba(13, 13, 13, 0.85); --text-muted: #a0aec0; --icon-filter: none;
+        }
+        [data-theme="light"] {
+            --primary-color: #6a0070; --hover-color: #8a2be2; --background-color: #f4f4f4; --text-color: #333; --navbar-bg: #ffffff;
+            --input-bg: #ffffff; --input-border: #cbd5e0; --input-focus-border: #6a0070; --input-focus-shadow: rgba(138, 43, 226, 0.3);
+            --container-bg: rgba(255, 255, 255, 0.85); --text-muted: #718096; --icon-filter: invert(1);
+        }
+        [data-theme="cyber"] {
+          --primary-color: #00e5ff; --hover-color: #6ffff; --background-color: #0f0f18; --text-color: #e0e0e0; --navbar-bg: #1a1821;
+          --input-bg: #1a202c; --input-border: #00a5b8; --input-focus-border: #00e5ff; --input-focus-shadow: rgba(0, 229, 255, 0.4);
+          --container-bg: rgba(15, 15, 24, 0.85); --text-muted: #83d4e0; --icon-filter: none;
+        }
+        [data-theme="sunset"] {
+          --primary-color: #ff4500; --hover-color: #ff6347; --background-color: #1a0f00; --text-color: #f5f5f5; --navbar-bg: #2c1e0a;
+          --input-bg: #2c1e0a; --input-border: #ff8c00; --input-focus-border: #ff4500; --input-focus-shadow: rgba(255, 69, 0, 0.4);
+          --container-bg: rgba(26, 15, 0, 0.85); --text-muted: #ffcc80; --icon-filter: none;
+        }
+
+        /* --- ESTILOS GENERALES Y NAVEGACIÓN --- */
+        body {
+            color: var(--text-color); font-family: 'Inter', sans-serif; background-color: var(--background-color);
+            background-image: url('./img3/FONDO2.png'); background-size: cover; background-position: center;
+            background-attachment: fixed; min-height: 100vh; display: flex; flex-direction: column;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center; background-color: var(--navbar-bg);
+            border-radius: 40px; width: 95%; margin: 1rem auto; padding: 0.5rem 1.5rem; position: relative;
+            z-index: 20; box-shadow: 0 4px 10px rgba(0,0,0,0.3); flex-wrap: wrap; gap: 1rem;
+        }
+        .logo-link { display: flex; align-items: center; flex-shrink: 0; }
+        .logo-small { height: 60px; transition: transform 0.3s; }
+        .logo-small:hover { transform: scale(1.1); }
+        .nav-links-group { display: flex; gap: 1.5rem; align-items: center; flex-grow: 1; justify-content: center; flex-wrap: wrap; }
+        .nav-buttons-group { display: flex; gap: 0.8rem; align-items: center; flex-shrink: 0; flex-wrap: wrap; justify-content: center; }
+        .nav-link { color: var(--text-color); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s; position: relative; padding: 5px 0; font-size: 1.1em; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 0; background-color: var(--primary-color); transition: width 0.3s; }
+        .nav-link:hover::after { width: 100%; }
+        .nav-link:hover { color: var(--hover-color); }
+        .icon-img { width: 24px; height: 24px; filter: var(--icon-filter); transition: filter 0.4s ease; }
+        .nav-icon-btn { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background-color: transparent; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 50%; cursor: pointer; transition: all 0.3s ease; padding: 0; text-decoration: none; }
+        .nav-icon-btn:hover { border-color: #fff; background-color: rgba(255, 255, 255, 0.1); box-shadow: 0 0 8px var(--hover-color); transform: translateY(-2px); }
+        .nav-icon-btn img { width: 22px; height: 22px; filter: var(--icon-filter); transition: filter 0.4s ease; }
+        .whitelist-btn { display: flex; align-items: center; background-color: transparent; color: var(--text-color); border: 1px solid var(--primary-color); border-radius: 50px; padding: 0.5rem 1.5rem; cursor: pointer; transition: all 0.3s ease; text-decoration: none; font-size: 1rem; }
+        .whitelist-btn:hover { background-color: var(--primary-color); color: #fff; box-shadow: 0 0 10px var(--primary-color); }
+
+        /* --- SELECTOR DE IDIOMA --- */
+        .language-selector { position: relative; display: inline-block; }
+        .language-dropdown { position: absolute; background-color: var(--navbar-bg); min-width: 120px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); z-index: 21; border-radius: 8px; right: 0; top: calc(100% + 10px); opacity: 0; visibility: hidden; max-height: 0; transform: translateY(-10px); overflow: hidden; transition: all 0.3s ease-in-out; }
+        .language-selector.show .language-dropdown { opacity: 1; visibility: visible; max-height: 200px; transform: translateY(0); }
+        .language-dropdown button { color: var(--text-color); padding: 12px 16px; display: block; width: 100%; background: none; border: none; text-align: left; cursor: pointer; transition: background-color 0.3s; }
+        .language-dropdown button:hover { background-color: var(--hover-color); }
+        
+        /* --- ESTILOS DEL FORMULARIO --- */
+        .main-container { background-color: var(--container-bg); backdrop-filter: blur(10px); position: relative; overflow: hidden; padding: 2rem; margin-top: 2rem; flex-grow: 1; border: 1px solid var(--input-border); transition: background-color 0.4s ease, border-color 0.4s ease; }
+        .form-section-header { border-bottom: 1px solid var(--input-border); padding-bottom: 0.5rem; margin-bottom: 1.5rem; color: var(--text-muted); font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem; }
+        .form-section-header span, .form-section-header i { color: var(--primary-color) !important; }
+        label { color: var(--text-color) !important; transition: color 0.4s ease; }
+        .form-input { background-color: var(--input-bg) !important; border: 2px solid var(--input-border) !important; color: var(--text-color) !important; transition: all 0.3s ease; }
+        .form-input:focus { border-color: var(--input-focus-border) !important; box-shadow: 0 0 0 4px var(--input-focus-shadow) !important; }
+        .form-input.error { border-color: #f56565 !important; }
+        .btn-primary { background-color: var(--primary-color) !important; transition: all 0.3s ease; }
+        .btn-primary:hover { background-color: var(--hover-color) !important; transform: translateY(-2px); box-shadow: 0 4px 20px var(--input-focus-shadow) !important; }
+        .gender-card { transition: all 0.3s ease; border: 2px solid var(--input-border); background-color: var(--input-bg); }
+        .gender-card:hover { border-color: var(--hover-color); transform: translateY(-5px); }
+        .gender-card.selected { border-color: var(--primary-color) !important; background-color: rgba(99, 102, 241, 0.15); box-shadow: 0 0 15px var(--input-focus-shadow); }
+        .admin-panel-btn { position: fixed; bottom: 20px; right: 20px; z-index: 100; background-color: var(--input-bg); color: var(--text-muted); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.4); border: 1px solid var(--input-border); transition: all 0.3s ease; }
+        .admin-panel-btn:hover { background-color: var(--input-focus-border); color: white; transform: scale(1.1) rotate(45deg); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Barra de Navegación -->
+    <nav class="navbar">
+        <a href="index.html" class="logo-link"><img src="img3/logo.png" alt="Creativos RP Logo" class="logo-small"></a>
+        <div class="nav-links-group">
+            <a href="index.html" class="nav-link" data-lang="navHome"><img src="img3/1.png" alt="Icono Inicio" class="icon-img">Inicio</a>
+            <a href="carto.html" class="nav-link" data-lang="navApps"><img src="img3/2.png" alt="Icono Aplicaciones" class="icon-img">Aplicaciones</a>
+        </div>
+        <div class="nav-buttons-group">
+            <div id="language-selector" class="language-selector">
+                <button id="lang-btn" class="nav-icon-btn" title="Cambiar Idioma"><img src="https://api.iconify.design/ion:language.svg?color=white" alt="Idioma"/></button>
+                <div id="lang-dropdown" class="language-dropdown">
+                    <button onclick="changeLanguage('es')">Español</button>
+                    <button onclick="changeLanguage('en')">English</button>
+                    <button onclick="changeLanguage('pt')">Português</button>
+                </div>
+            </div>
+            <button id="color-switcher-btn" class="nav-icon-btn" title="Cambiar Tema"><img src="https://api.iconify.design/ion:color-palette.svg?color=white" alt="Color"/></button>
+            <a href="https://discord.gg/yefznYSch3" target="_blank" class="nav-icon-btn" rel="noopener noreferrer"><img src="https://api.iconify.design/ic:baseline-discord.svg?color=white" alt="Discord Icon"></a>
+            <a href="preguntas wl.html" class="whitelist-btn" data-lang="navWhitelist">Whitelist Entrada</a>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="container mx-auto px-4 py-10 flex-grow flex items-center justify-center">
+        <div class="w-full max-w-4xl main-container p-8 rounded-xl shadow-2xl border border-gray-700/50">
+            <div id="form-container">
+                <h2 class="text-3xl font-bold text-center mb-2" style="color: var(--primary-color);" data-lang="pageTitle">Postulación para EMS</h2>
+                <p class="text-center text-gray-400 mb-8" data-lang="pageSubtitle">La vida de los ciudadanos está en tus manos. Demuestra tu vocación.</p>
+
+                <form id="ems-form" class="space-y-10">
+                    <div class="space-y-6">
+                        <h3 class="form-section-header"><i class="fas fa-user-circle"></i><span data-lang="oocHeader">Datos del Postulante (OOC)</span></h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div><label for="ooc-name" class="block font-medium mb-2" data-lang="oocNameLabel">Tu nombre completo</label><input type="text" id="ooc-name" class="form-input w-full p-3 rounded-lg" data-lang-placeholder="oocNamePlaceholder"><div class="hidden text-red-500 text-sm mt-1" id="ooc-name-error"></div></div>
+                            <div><label for="ooc-age" class="block font-medium mb-2" data-lang="oocAgeLabel">Tu edad</label><input type="number" id="ooc-age" class="form-input w-full p-3 rounded-lg" data-lang-placeholder="oocAgePlaceholder"><div class="hidden text-red-500 text-sm mt-1" id="ooc-age-error"></div></div>
+                        </div>
+                        <div><label for="discord-id" class="block font-medium mb-2" data-lang="discordIdLabel">Tu ID de Discord</label><input type="text" id="discord-id" class="form-input w-full p-3 rounded-lg" data-lang-placeholder="discordIdPlaceholder"><div class="hidden text-red-500 text-sm mt-1" id="discord-id-error"></div></div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <h3 class="form-section-header"><i class="fas fa-file-medical"></i><span data-lang="icHeader">Ficha de Personaje (IC)</span></h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div><label for="ic-name" class="block font-medium mb-2" data-lang="icNameLabel">Nombre completo del personaje</label><input type="text" id="ic-name" class="form-input w-full p-3 rounded-lg" data-lang-placeholder="icNamePlaceholder"><div class="hidden text-red-500 text-sm mt-1" id="ic-name-error"></div></div>
+                            <div><label class="block font-medium mb-2" data-lang="icGenderLabel">Sexo del personaje</label><div class="grid grid-cols-2 gap-4"><div class="gender-card cursor-pointer p-3 rounded-lg flex items-center justify-center gap-2" data-gender="male"><i class="fas fa-mars text-2xl text-blue-500"></i><span class="text-lg" data-lang="genderMale">Masculino</span></div><div class="gender-card cursor-pointer p-3 rounded-lg flex items-center justify-center gap-2" data-gender="female"><i class="fas fa-venus text-2xl text-pink-500"></i><span class="text-lg" data-lang="genderFemale">Femenino</span></div></div><div class="hidden text-red-500 text-sm mt-1" id="ic-gender-error"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <h3 class="form-section-header"><i class="fas fa-heartbeat"></i><span data-lang="medicalHeader">Situaciones Médicas Roleadas</span></h3>
+                        <div><label for="m1" class="block font-medium mb-2" data-lang="m1">Múltiples heridos en tiroteo. ¿A quién atiendes primero?</label><textarea id="m1" class="form-input w-full p-3 rounded-lg" rows="3"></textarea><div class="hidden text-red-500 text-sm mt-1" id="m1-error"></div></div>
+                        <div><label for="m2" class="block font-medium mb-2" data-lang="m2">Paciente se niega a recibir atención. ¿Cómo reaccionas?</label><textarea id="m2" class="form-input w-full p-3 rounded-lg" rows="3"></textarea><div class="hidden text-red-500 text-sm mt-1" id="m2-error"></div></div>
+                        <div><label for="m3" class="block font-medium mb-2" data-lang="m3">Ambulancia sin combustible en emergencia. ¿Cómo actúas en rol?</label><textarea id="m3" class="form-input w-full p-3 rounded-lg" rows="3"></textarea><div class="hidden text-red-500 text-sm mt-1" id="m3-error"></div></div>
+                        <div><label for="m4" class="block font-medium mb-2" data-lang="m4">Paciente inconsciente sin identificación. ¿Cuál es tu procedimiento?</label><textarea id="m4" class="form-input w-full p-3 rounded-lg" rows="3"></textarea><div class="hidden text-red-500 text-sm mt-1" id="m4-error"></div></div>
+                        <div><label for="m5" class="block font-medium mb-2" data-lang="m5">Cirugía roleada se complica. ¿Cómo lo interpretas?</label><textarea id="m5" class="form-input w-full p-3 rounded-lg" rows="3"></textarea><div class="hidden text-red-500 text-sm mt-1" id="m5-error"></div></div>
+                        <div><label for="m6" class="block font-medium mb-2" data-lang="m6">Civil exige prioridad sin estar grave. ¿Cómo lo manejas?</label><textarea id="m6" class="form-input w-full p-3 rounded-lg" rows="3"></textarea><div class="hidden text-red-500 text-sm mt-1" id="m6-error"></div></div>
+                        <div><label for="m7" class="block font-medium mb-2" data-lang="m7">Policía quiere interrogar a tu paciente. ¿Qué haces?</label><textarea id="m7" class="form-input w-full p-3 rounded-lg" rows="3"></textarea><div class="hidden text-red-500 text-sm mt-1" id="m7-error"></div></div>
+                        <div><label for="m8" class="block font-medium mb-2" data-lang="m8">Recibes una amenaza tratando a un paciente. ¿Cómo mantienes el rol?</label><textarea id="m8" class="form-input w-full p-3 rounded-lg" rows="3"></textarea><div class="hidden text-red-500 text-sm mt-1" id="m8-error"></div></div>
+                        <div><label for="m9" class="block font-medium mb-2" data-lang="m9">Compañero comete negligencia. ¿Cómo reaccionas en rol?</label><textarea id="m9" class="form-input w-full p-3 rounded-lg" rows="3"></textarea><div class="hidden text-red-500 text-sm mt-1" id="m9-error"></div></div>
+                        <div><label for="m10" class="block font-medium mb-2" data-lang="m10">Paciente rolea dolor pero no coopera. ¿Qué haces?</label><textarea id="m10" class="form-input w-full p-3 rounded-lg" rows="3"></textarea><div class="hidden text-red-500 text-sm mt-1" id="m10-error"></div></div>
+                        <div><label for="m11" class="block font-medium mb-2" data-lang="m11">Te piden un certificado médico falso. ¿Cómo respondes?</label><textarea id="m11" class="form-input w-full p-3 rounded-lg" rows="3"></textarea><div class="hidden text-red-500 text-sm mt-1" id="m11-error"></div></div>
+                    </div>
+
+                    <div class="text-center pt-4">
+                        <button type="submit" id="submit-btn" class="btn-primary text-white font-bold px-8 py-3 rounded-lg text-lg w-full md:w-auto">
+                            <i class="fas fa-briefcase-medical mr-2"></i><span data-lang="submitButton">Enviar Postulación EMS</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div id="closed-message" class="hidden text-center py-10">
+                <i class="fas fa-times-circle text-6xl mb-4" style="color: var(--primary-color);"></i>
+                <h2 class="text-3xl font-bold" style="color: var(--primary-color);" data-lang="closedTitle">Postulaciones EMS Cerradas</h2>
+                <p class="mt-2 text-lg" data-lang="closedSubtitle">Actualmente no hay vacantes. Agradecemos tu interés por salvar vidas.</p>
+            </div>
+        </div>
+    </main>
+
+    <button id="admin-panel-btn" class="admin-panel-btn"><i class="fas fa-cog text-2xl"></i></button>
+
+    <script id="app-script">
+    $(document).ready(function() {
+        // --- CONFIGURACIÓN ---
+        const webhookUrl = "URL_DE_TU_WEBHOOK_AQUÍ"; // <<<<<<< ¡¡IMPORTANTE: ACTUALIZA ESTA URL!!
+        const adminPassword = "jorge18";
+        const logoUrl = "https://i.imgur.com/APKctdf.png"; // <-- REEMPLAZA CON TU LOGO
+        let selectedGender = null;
+
+        // --- LÓGICA DE TEMAS Y LENGUAJE ---
+        const themes = ['pink', 'dark', 'light', 'cyber', 'sunset'];
+        let currentThemeIndex = 0;
+        $('#color-switcher-btn').on('click', () => {
+            currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+            $('html').attr('data-theme', themes[currentThemeIndex]);
+        });
+
+        const langSelector = $('#language-selector');
+        langSelector.on('click', (event) => {
+            event.stopPropagation();
+            langSelector.toggleClass('show');
+        });
+        $(document).on('click', () => { if (langSelector.hasClass('show')) langSelector.removeClass('show'); });
+
+        const translations = {
+            es: {
+                navHome: "Inicio", navApps: "Aplicaciones", navWhitelist: "Whitelist",
+                pageTitle: "Postulación para EMS", pageSubtitle: "La vida de los ciudadanos está en tus manos. Demuestra tu vocación.",
+                oocHeader: "Datos del Postulante (OOC)", oocNameLabel: "Tu nombre completo", oocNamePlaceholder: "Nombre y Apellido", oocAgeLabel: "Tu edad", oocAgePlaceholder: "Edad real",
+                discordIdLabel: "Tu ID de Discord", discordIdPlaceholder: "Ej: 123456789012345678",
+                icHeader: "Ficha de Personaje (IC)", icNameLabel: "Nombre completo del personaje", icNamePlaceholder: "Nombre y Apellido IC",
+                icGenderLabel: "Sexo del personaje", genderMale: "Masculino", genderFemale: "Femenino",
+                medicalHeader: "Situaciones Médicas Roleadas",
+                m1: "Múltiples heridos en tiroteo. ¿A quién atiendes primero?", m2: "Paciente se niega a recibir atención. ¿Cómo reaccionas?", m3: "Ambulancia sin combustible en emergencia. ¿Cómo actúas en rol?", m4: "Paciente inconsciente sin identificación. ¿Cuál es tu procedimiento?", m5: "Cirugía roleada se complica. ¿Cómo lo interpretas?", m6: "Civil exige prioridad sin estar grave. ¿Cómo lo manejas?", m7: "Policía quiere interrogar a tu paciente. ¿Qué haces?", m8: "Recibes una amenaza tratando a un paciente. ¿Cómo mantienes el rol?", m9: "Compañero comete negligencia. ¿Cómo reaccionas en rol?", m10: "Paciente rolea dolor pero no coopera. ¿Qué haces?", m11: "Te piden un certificado médico falso. ¿Cómo respondes?",
+                submitButton: "Enviar Postulación EMS",
+                errorRequired: "Este campo es obligatorio", errorAge: "Ingresa una edad válida", errorDiscord: "ID de Discord inválido", errorGender: "Selecciona un sexo",
+                closedTitle: "Postulaciones EMS Cerradas", closedSubtitle: "Actualmente no hay vacantes. Agradecemos tu interés por salvar vidas.",
+                adminTitle: "Acceso de Administrador", adminPlaceholder: "Ingresa la contraseña", adminAccess: "Acceder", adminCancel: "Cancelar",
+                panelTitle: "Panel de Control - EMS", panelText: "Abrir o cerrar postulaciones.", panelClosed: "Cerradas", panelOpen: "Abiertas",
+                successWlOpen: "Postulaciones Abiertas", successWlClosed: "Postulaciones Cerradas",
+                errorPass: "Contraseña incorrecta.",
+                formIncomplete: "Formulario Incompleto", formIncompleteText: "Por favor, completa todos los campos requeridos.",
+                sending: "Enviando Postulación...", sendingText: "Por favor, espera.",
+                successSent: "¡Postulación Enviada!", successSentText: "El equipo de EMS revisará tu solicitud. ¡Gracias!",
+                errorWebhook: "Error de Envío", errorWebhookText: "No se pudo enviar. Contacta a un administrador."
+            },
+            en: {
+                navHome: "Home", navApps: "Applications", navWhitelist: "Whitelist",
+                pageTitle: "EMS Application", pageSubtitle: "The lives of citizens are in your hands. Show your dedication.",
+                oocHeader: "Applicant Data (OOC)", oocNameLabel: "Your full name", oocNamePlaceholder: "First and Last Name", oocAgeLabel: "Your age", oocAgePlaceholder: "Real age",
+                discordIdLabel: "Your Discord ID", discordIdPlaceholder: "e.g., 123456789012345678",
+                icHeader: "Character Sheet (IC)", icNameLabel: "Character's full name", icNamePlaceholder: "IC First and Last Name",
+                icGenderLabel: "Character's gender", genderMale: "Male", genderFemale: "Female",
+                medicalHeader: "Roleplayed Medical Situations",
+                m1: "Multiple casualties in a shootout. Who do you treat first?", m2: "Patient refuses treatment. How do you react?", m3: "Ambulance runs out of fuel during an emergency. How do you act in-character?", m4: "Unconscious patient with no ID. What is your procedure?", m5: "A roleplayed surgery gets complicated. How do you interpret it?", m6: "A civilian demands priority without being seriously injured. How do you handle it?", m7: "Police want to question your patient. What do you do?", m8: "You receive a threat while treating a patient. How do you maintain the roleplay?", m9: "A colleague commits malpractice. How do you react in-character?", m10: "Patient roleplays pain but does not cooperate. What do you do?", m11: "You are asked for a fake medical certificate. How do you respond?",
+                submitButton: "Send EMS Application",
+                errorRequired: "This field is required", errorAge: "Enter a valid age", errorDiscord: "Invalid Discord ID", errorGender: "Select a gender",
+                closedTitle: "EMS Applications Closed", closedSubtitle: "There are currently no vacancies. We appreciate your interest in saving lives.",
+                adminTitle: "Admin Access", adminPlaceholder: "Enter password", adminAccess: "Access", adminCancel: "Cancel",
+                panelTitle: "Control Panel - EMS", panelText: "Open or close applications.", panelClosed: "Closed", panelOpen: "Open",
+                successWlOpen: "Applications Opened", successWlClosed: "Applications Closed",
+                errorPass: "Incorrect password.",
+                formIncomplete: "Incomplete Form", formIncompleteText: "Please complete all required fields.",
+                sending: "Sending Application...", sendingText: "Please wait.",
+                successSent: "Application Sent!", successSentText: "The EMS team will review your application. Thank you!",
+                errorWebhook: "Submission Error", errorWebhookText: "Could not send. Please contact an administrator."
+            },
+            pt: {
+                navHome: "Início", navApps: "Aplicações", navWhitelist: "Whitelist",
+                pageTitle: "Candidatura para EMS", pageSubtitle: "A vida dos cidadãos está em suas mãos. Mostre sua vocação.",
+                oocHeader: "Dados do Candidato (OOC)", oocNameLabel: "Seu nome completo", oocNamePlaceholder: "Nome e Sobrenome", oocAgeLabel: "Sua idade", oocAgePlaceholder: "Idade real",
+                discordIdLabel: "Seu ID do Discord", discordIdPlaceholder: "Ex: 123456789012345678",
+                icHeader: "Ficha do Personagem (IC)", icNameLabel: "Nome completo do personagem", icNamePlaceholder: "Nome e Sobrenome IC",
+                icGenderLabel: "Sexo do personagem", genderMale: "Masculino", genderFemale: "Feminino",
+                medicalHeader: "Situações Médicas Roleadas",
+                m1: "Vários feridos em um tiroteio. Quem você atende primeiro?", m2: "Paciente se recusa a receber tratamento. Como você reage?", m3: "Ambulância fica sem combustível em uma emergência. Como você age no personagem?", m4: "Paciente inconsciente sem identificação. Qual é o seu procedimento?", m5: "Uma cirurgia roleada se complica. Como você interpreta?", m6: "Um civil exige prioridade sem estar gravemente ferido. Como você lida com isso?", m7: "A polícia quer interrogar seu paciente. O que você faz?", m8: "Você recebe uma ameaça enquanto trata um paciente. Como você mantém o roleplay?", m9: "Um colega comete negligência. Como você reage no personagem?", m10: "Paciente roleia dor, mas não coopera. O que você faz?", m11: "Pedem a você um atestado médico falso. Como você responde?",
+                submitButton: "Enviar Candidatura EMS",
+                errorRequired: "Este campo é obrigatório", errorAge: "Insira uma idade válida", errorDiscord: "ID do Discord inválido", errorGender: "Selecione um sexo",
+                closedTitle: "Candidaturas EMS Fechadas", closedSubtitle: "Atualmente não há vagas. Agradecemos seu interesse em salvar vidas.",
+                adminTitle: "Acesso de Administrador", adminPlaceholder: "Digite a senha", adminAccess: "Acessar", adminCancel: "Cancelar",
+                panelTitle: "Painel de Controle - EMS", panelText: "Abrir ou fechar candidaturas.", panelClosed: "Fechadas", panelOpen: "Abertas",
+                successWlOpen: "Candidaturas Abertas", successWlClosed: "Candidaturas Fechadas",
+                errorPass: "Senha incorreta.",
+                formIncomplete: "Formulário Incompleto", formIncompleteText: "Por favor, preencha todos os campos obrigatórios.",
+                sending: "Enviando Candidatura...", sendingText: "Por favor, aguarde.",
+                successSent: "Candidatura Enviada!", successSentText: "A equipe EMS analisará sua solicitação. Obrigado!",
+                errorWebhook: "Erro no Envio", errorWebhookText: "Não foi possível enviar. Contate um administrador."
+            }
+        };
+
+        window.changeLanguage = (lang) => {
+            document.documentElement.lang = lang;
+            const T = translations[lang];
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                const key = el.getAttribute('data-lang');
+                if (T[key]) el.innerText = T[key];
+            });
+            document.querySelectorAll('[data-lang-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-lang-placeholder');
+                if (T[key]) el.placeholder = T[key];
+            });
+        }
+        changeLanguage('es');
+
+        // --- LÓGICA DEL FORMULARIO ---
+        function checkEMSStatus() { if (localStorage.getItem('ems_wl_status') === 'closed') { $('#form-container').hide(); $('#closed-message').show(); } else { $('#form-container').show(); $('#closed-message').hide(); } }
+        checkEMSStatus();
+
+        $('#admin-panel-btn').on('click', async function() {
+            const T = translations[document.documentElement.lang];
+            const { value: password } = await Swal.fire({ title: T.adminTitle, input: 'password', inputPlaceholder: T.adminPlaceholder, showCancelButton: true, confirmButtonText: T.adminAccess, cancelButtonText: T.adminCancel, background: '#1a202c', color: '#f7fafc' });
+            if (password === adminPassword) {
+                const isClosed = localStorage.getItem('ems_wl_status') === 'closed';
+                Swal.fire({
+                    title: T.panelTitle,
+                    html: `<p class="text-gray-300 mb-4">${T.panelText}</p><label class="flex items-center justify-center cursor-pointer"><span class="mr-3 font-medium">${T.panelClosed}</span><div class="relative"><input type="checkbox" id="whitelist-toggle" class="sr-only" ${isClosed ? '' : 'checked'}><div class="block bg-gray-600 w-14 h-8 rounded-full"></div><div class="dot absolute left-1 top-1 bg-white w-6 h-6 rounded-full transition-transform"></div></div><style>input:checked~.dot{transform:translateX(100%);background-color:var(--primary-color)}</style><span class="ml-3 font-medium">${T.panelOpen}</span></label>`,
+                    background: '#1a202c', color: '#f7fafc', showConfirmButton: false,
+                    didOpen: () => {
+                        $('#whitelist-toggle').on('change', function() {
+                            localStorage.setItem('ems_wl_status', this.checked ? 'open' : 'closed');
+                            Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: this.checked ? T.successWlOpen : T.successWlClosed, showConfirmButton: false, timer: 1500, background: '#1a202c', color: '#f7fafc' });
+                            checkEMSStatus();
+                        });
+                    }
+                });
+            } else if (password) {
+                Swal.fire({ icon: 'error', title: 'Error', text: T.errorPass, background: '#1a202c', color: '#f7fafc' });
+            }
+        });
+        
+        $('.gender-card').on('click', function() { $('.gender-card').removeClass('selected'); $(this).addClass('selected'); selectedGender = $(this).data('gender'); $('#ic-gender-error').addClass('hidden'); });
+
+        function validateForm() {
+            const T = translations[document.documentElement.lang];
+            let isValid = true;
+            $('input[type="text"], input[type="number"], textarea').each(function() {
+                const errorEl = $(`#${this.id}-error`);
+                if ($(this).val().trim() === '') {
+                    $(this).addClass('error');
+                    errorEl.text(T.errorRequired).removeClass('hidden');
+                    isValid = false;
+                } else {
+                    $(this).removeClass('error');
+                    errorEl.addClass('hidden');
+                }
+            });
+            if (!selectedGender) {
+                $('#ic-gender-error').text(T.errorGender).removeClass('hidden');
+                isValid = false;
+            } else {
+                 $('#ic-gender-error').addClass('hidden');
+            }
+            return isValid;
+        }
+
+        $('#ems-form').on('submit', function(e) {
+            e.preventDefault();
+            const T = translations[document.documentElement.lang];
+            if (webhookUrl === "URL_DE_TU_WEBHOOK_AQUÍ") {
+                 Swal.fire({ icon: 'error', title: 'Error de Configuración', text: 'La URL del Webhook no está configurada. Contacta a un administrador.', background: '#1a202c', color: '#f7fafc' });
+                 return;
+            }
+            if (!validateForm()) {
+                Swal.fire({ icon: 'error', title: T.formIncomplete, text: T.formIncompleteText, background: '#1a202c', color: '#f7fafc' });
+                return;
+            }
+            Swal.fire({ title: T.sending, text: T.sendingText, allowOutsideClick: false, background: '#1a202c', color: '#f7fafc', didOpen: () => Swal.showLoading() });
+
+            const formData = {
+                oocName: $('#ooc-name').val().trim(), oocAge: $('#ooc-age').val().trim(), discordId: $('#discord-id').val().trim(),
+                icName: $('#ic-name').val().trim(), gender: selectedGender,
+            };
+            for(let i = 1; i <= 11; i++) formData[`m${i}`] = $(`#m${i}`).val().trim();
+
+            const discordPayload = {
+                username: "Central de Reclutamiento EMS",
+                avatar_url: logoUrl,
+                embeds: [{
+                    color: 15548997, // Red
+                    author: { name: `❤️ Nueva Postulación a EMS de ${formData.icName}`, icon_url: logoUrl },
+                    description: `**Postulante (OOC):** ${formData.oocName} - <@${formData.discordId}>\n**Edad OOC:** ${formData.oocAge} años`,
+                    fields: [
+                        { name: "🩺 Situaciones Médicas Roleadas", value: `**Tiroteo:**\n\`\`\`${formData.m1}\`\`\`\n**Paciente se niega:**\n\`\`\`${formData.m2}\`\`\`\n**Sin combustible:**\n\`\`\`${formData.m3}\`\`\`\n**Paciente sin ID:**\n\`\`\`${formData.m4}\`\`\`\n**Cirugía complicada:**\n\`\`\`${formData.m5}\`\`\`\n**Civil exige prioridad:**\n\`\`\`${formData.m6}\`\`\`\n**Policía interroga:**\n\`\`\`${formData.m7}\`\`\`\n**Amenaza:**\n\`\`\`${formData.m8}\`\`\`\n**Negligencia:**\n\`\`\`${formData.m9}\`\`\`\n**Paciente no coopera:**\n\`\`\`${formData.m10}\`\`\`\n**Certificado falso:**\n\`\`\`${formData.m11}\`\`\``, inline: false }
+                    ],
+                    footer: { text: `ID de Usuario: ${formData.discordId}` },
+                    timestamp: new Date().toISOString()
+                }]
+            };
+
+            fetch(webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(discordPayload) })
+            .then(r => {
+                if (!r.ok) throw new Error(`Webhook Error: ${r.status}`);
+                Swal.fire({ icon: 'success', title: T.successSent, text: T.successSentText, background: '#1a202c', color: '#f7fafc' });
+                $('#ems-form')[0].reset();
+                selectedGender = null;
+                $('.gender-card').removeClass('selected');
+            })
+            .catch(e => {
+                console.error('Fetch error:', e);
+                Swal.fire({ icon: 'error', title: T.errorWebhook, text: T.errorWebhookText, background: '#1a202c', color: '#f7fafc' });
+            });
+        });
+    });
+    </script>
+</body>
+</html>

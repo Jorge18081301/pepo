@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="pink">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Políticas - The City Creative</title>
+  <link rel="shortcut icon" href="img3/logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* --- VARIABLES DE COLOR (Copiadas de la web principal para consistencia) --- */
+    :root, [data-theme="pink"] {
+      --primary-color: #7e008a; --hover-color: #ae00b4; --background-color: #000;
+      --text-color: #fff; --navbar-bg: #1a1821; --glow-color: rgba(216, 49, 231, 0.7);
+    }
+    [data-theme="dark"] {
+      --primary-color: #8A2BE2; --hover-color: #9932CC; --background-color: #0d0d0d;
+      --text-color: #e0e0e0; --navbar-bg: #1c1c1c; --glow-color: rgba(138, 43, 226, 0.7);
+    }
+    [data-theme="light"] {
+        --primary-color: #6a0070; --hover-color: #8a2be2; --background-color: #f4f4f4;
+        --text-color: #333; --navbar-bg: #ffffff; --glow-color: rgba(138, 43, 226, 0.5);
+    }
+    [data-theme="cyber"] {
+      --primary-color: #00e5ff; --hover-color: #6ffff; --background-color: #0f0f18;
+      --text-color: #e0e0e0; --navbar-bg: #1a1821; --glow-color: rgba(0, 229, 255, 0.7);
+    }
+    [data-theme="sunset"] {
+      --primary-color: #ff4500; --hover-color: #ff6347; --background-color: #1a0f00;
+      --text-color: #f5f5f5; --navbar-bg: #2c1e0a; --glow-color: rgba(255, 69, 0, 0.7);
+    }
+
+    /* --- ESTILOS GENERALES --- */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+    body {
+      background-color: var(--background-color);
+      color: var(--text-color);
+      overflow-y: auto;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    /* --- ESTILOS DEL CONTENEDOR DE POLÍTICAS --- */
+    .policies-container {
+      background: var(--navbar-bg);
+      padding: 2.5rem 3rem;
+      border-radius: 15px;
+      border: 1px solid var(--primary-color);
+      box-shadow: 0 0 25px var(--glow-color);
+      width: 100%;
+      max-width: 900px;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .policies-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      border-bottom: 2px solid var(--primary-color);
+      padding-bottom: 1.5rem;
+    }
+    .policies-header .icon {
+      font-size: 3rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+      text-shadow: 0 0 15px var(--glow-color);
+    }
+    .policies-header h1 {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: var(--text-color);
+    }
+
+    /* --- ESTILOS PARA CADA REGLA --- */
+    .policy-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .policy-item .policy-icon {
+      font-size: 1.8rem;
+      margin-top: 5px;
+      flex-shrink: 0;
+      width: 30px;
+      text-align: center;
+    }
+    .policy-item .policy-content h3 {
+      font-size: 1.4rem;
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+    }
+    .policy-item .policy-content p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #ccc;
+    }
+
+    /* Estilos para el botón de volver */
+    .back-button-container {
+      text-align: center;
+      margin-top: 3rem;
+    }
+    .back-button {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    }
+    .back-button:hover {
+      background-color: var(--hover-color);
+      box-shadow: 0 0 15px var(--hover-color);
+      transform: translateY(-3px);
+    }
+
+    /* Responsividad */
+    @media (max-width: 600px) {
+      body { padding: 1rem; }
+      .policies-container { padding: 2rem 1.5rem; }
+      .policy-item { flex-direction: column; align-items: center; text-align: center; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="policies-container">
+    <header class="policies-header">
+      <div class="icon"><i class="fas fa-scroll"></i></div>
+      <h1>Políticas de The City Creative</h1>
+    </header>
+
+    <main class="policies-list">
+      
+      <div class="policy-item">
+        <div class="policy-icon">🚫</div>
+        <div class="policy-content">
+          <h3>Prohibido tener el MTA modificado</h3>
+          <p>No se permite bajo ninguna circunstancia el uso de versiones modificadas del cliente MTA. Esto incluye cualquier modificación visual, de rendimiento o de ventaja en el juego.</p>
+        </div>
+      </div>
+      
+      <div class="policy-item">
+        <div class="policy-icon">🚷</div>
+        <div class="policy-content">
+          <h3>Cero tolerancia al uso de cheats o hacks</h3>
+          <p>Cualquier jugador que sea detectado utilizando herramientas externas para obtener ventaja será baneado permanentemente.</p>
+        </div>
+      </div>
+      
+      <div class="policy-item">
+        <div class="policy-icon">🧑‍⚖️</div>
+        <div class="policy-content">
+          <h3>Respeta al staff y a los demás jugadores</h3>
+          <p>Insultos, amenazas o faltas de respeto hacia la administración o comunidad serán sancionados.</p>
+        </div>
+      </div>
+
+      <div class="policy-item">
+        <div class="policy-icon">🕵️</div>
+        <div class="policy-content">
+          <h3>Prohibido el Metagaming y Powergaming</h3>
+          <p>No uses información que tu personaje no debería saber (Metagaming) ni fuerces acciones irreales o injustas a otros jugadores (Powergaming).</p>
+        </div>
+      </div>
+      
+      <div class="policy-item">
+        <div class="policy-icon">🧍‍♂️</div>
+        <div class="policy-content">
+          <h3>No se permite el uso de bugs o exploits</h3>
+          <p>Si encuentras un error o bug en el servidor, debes reportarlo de inmediato. Aprovecharlo para tu beneficio resultará en sanción.</p>
+        </div>
+      </div>
+      
+      <div class="policy-item">
+        <div class="policy-icon">🔇</div>
+        <div class="policy-content">
+          <h3>Nada de spam, publicidad o enlaces externos</h3>
+          <p>Está terminantemente prohibido hacer spam, promocionar otros servidores o compartir enlaces sospechosos o fuera de contexto.</p>
+        </div>
+      </div>
+
+      <div class="policy-item">
+        <div class="policy-icon">🧠</div>
+        <div class="policy-content">
+          <h3>El roleo siempre va primero (IC > OOC)</h3>
+          <p>Mantén la coherencia dentro del personaje. No se permite interrumpir el roleo con temas OOC (fuera de personaje) sin justificación.</p>
+        </div>
+      </div>
+
+      <div class="policy-item">
+        <div class="policy-icon">🔒</div>
+        <div class="policy-content">
+          <h3>Cuentas compartidas no están permitidas</h3>
+          <p>Cada cuenta es personal. Si compartes tu cuenta, lo haces bajo tu responsabilidad y podrías ser sancionado si se comete una falta.</p>
+        </div>
+      </div>
+
+      <div class="policy-item">
+        <div class="policy-icon">📷</div>
+        <div class="policy-content">
+          <h3>Prohibido grabar sin previo aviso</h3>
+          <p>Debes notificar a la administración si vas a grabar contenido que implique escenas sensibles o privadas que involucren a otros jugadores.</p>
+        </div>
+      </div>
+
+      <div class="policy-item">
+        <div class="policy-icon">💻</div>
+        <div class="policy-content">
+          <h3>Modificaciones visuales deben ser aprobadas</h3>
+          <p>Cualquier modificación estética como ENBs, reshades o texturas personalizadas deben ser revisadas para asegurar que no den ventajas.</p>
+        </div>
+      </div>
+
+      <div class="policy-item">
+        <div class="policy-icon">🎭</div>
+        <div class="policy-content">
+          <h3>Respetar el lore y la ambientación</h3>
+          <p>No se permite crear personajes o facciones que rompan el contexto o la línea del servidor (por ejemplo, personajes con poderes, superhéroes, etc.).</p>
+        </div>
+      </div>
+      
+    </main>
+    
+    <div class="back-button-container">
+      <a href="index.html" class="back-button">Volver a Inicio</a>
+    </div>
+
+  </div>
+
+</body>
+</html>

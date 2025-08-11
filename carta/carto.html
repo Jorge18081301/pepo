@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplicaciones</title>
+    <link rel="shortcut icon" href="img3/logo.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- NAVEGACIÓN (Aplicando el estilo del primer request) --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            /* New styles for the bar appearance */
+            background-color: #1a1821; /* Dark background color */
+            border-radius: 40px; /* Rounded corners */
+            width: 95%; /* Slightly less than full width */
+            margin: 1rem auto; /* Center horizontally and add margin */
+            padding: 0.2rem 2rem; /* Internal padding */
+            position: relative; /* Changed from absolute */
+            z-index: 20; /* Keep z-index high */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3); /* Add some shadow */
+        }
+
+        .logo-link {
+            display: flex; /* Ensure logo behaves correctly in flex */
+            align-items: center; /* Vertically align logo */
+        }
+
+        .logo-small {
+            height: 90px; /* Adjusted logo size for nav bar to match target */
+            transition: transform 0.3s;
+        }
+        .logo-small:hover { transform: scale(1.1); }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem; /* Space between links */
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem; /* Space between icon and text */
+            transition: all 0.3s;
+            position: relative;
+            padding: 5px 0; /* Padding for underline effect */
+            white-space: nowrap; /* Prevent text wrapping */
+            text-shadow: none; /* Remove text shadow for cleaner look */
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #cf00e2; /* Underline color */
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: #ae00b4; /* Hover color for text */
+        }
+
+        .icon-img {
+            width: 70px; /* Adjusted icon size for main links to match target */
+            height: 70px;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 0; /* Remove margin from general icon style */
+            filter: none; /* Remove filter */
+        }
+
+        /* Styles for the Discord button container */
+        .discord-btn-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px; /* Fixed width for the rounded button */
+            height: 40px; /* Fixed height for the rounded button */
+            border: 1px solid rgba(255, 255, 255, 0.3); /* Light border */
+            border-radius: 50px; /* Fully rounded corners */
+            background-color: transparent; /* Or inherit navbar background */
+            transition: all 0.3s ease;
+            cursor: pointer;
+            flex-shrink: 0; /* Prevent shrinking */
+            text-decoration: none; /* Remove underline */
+        }
+
+         /* Style for the icon specifically inside the Discord button */
+        .discord-btn-wrapper .icon-img {
+            width: 24px; /* Slightly larger icon for button */
+            height: 24px;
+            margin: 0; /* Ensure no margin */
+        }
+
+        .discord-btn-wrapper:hover {
+            border-color: #fff; /* Brighter border on hover */
+            background-color: rgba(255, 255, 255, 0.1); /* Subtle background on hover */
+        }
+
+        /* Styles for the Whitelist button */
+        .whitelist-btn {
+            /* Remove the conflicting white background override */
+            /* text-decoration: none; background-color: #ffffff; color: #0a0a0a; */
+
+            display: flex; /* Use flex to center content if needed */
+            align-items: center;
+            background-color: transparent; /* Or inherit navbar background */
+            color: #F0D9D9; /* Light pinkish text color */
+            border: 1px solid #F0D9D9; /* Light pinkish border color */
+            border-radius: 50px; /* Rounded corners */
+            padding: 0.5rem 1.5rem; /* Padding for the button */
+            cursor: pointer;
+            transition: all 0.3s ease; /* Smooth transition */
+            position: relative;
+            overflow: hidden;
+            text-decoration: none; /* Remove underline */
+            font-size: 1rem; /* Ensure readable text size */
+            white-space: nowrap; /* Prevent text wrapping */
+        }
+
+         /* Hover effect (optional, adjust colors to match the pinkish theme) */
+        .whitelist-btn:hover {
+            background-color: rgba(240, 217, 217, 0.1); /* Subtle pinkish background on hover */
+            border-color: #fff; /* Brighter border on hover */
+            color: #fff; /* Brighter text on hover */
+            box-shadow: 0 0 10px rgba(240, 217, 217, 0.5); /* Subtle glow */
+        }
+
+         /* Glitter effect on hover (adjust colors) */
+        .whitelist-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(240, 217, 217, 0.4), transparent);
+            transition: all 0.6s;
+        }
+
+        .whitelist-btn:hover::before {
+            left: 100%;
+        }
+        /* --- FIN NAVEGACIÓN --- */
+
+        /* --- ESTILOS PRINCIPALES DE LA PÁGINA --- */
+        body {
+            color: #f5f5f5;
+            font-family: 'Inter', sans-serif;
+            background-color: #0c0a14;
+            background-image: linear-gradient(180deg, rgba(12,10,20,0.9) 0%, rgba(53,23,73,0.8) 50%, rgba(12,10,20,0.9) 100%), url('https://i.imgur.com/uVym3G1.png'); /* Fondo con gradiente y palmeras */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            margin: 0; /* Asegurarse de que no haya margen */
+        }
+
+        .main-content {
+            /* Adjusted min-height because the navbar is no longer absolute */
+            min-height: calc(100vh - 70px); /* Approx viewport height minus navbar height */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* justify-content: center; /* Keep center if needed */
+            padding: 2rem;
+            position: relative;
+            z-index: 1; /* Ensure content is above background effects */
+            /* Add padding top to account for navbar */
+            padding-top: calc(2rem + 70px); /* Initial padding + navbar height */
+        }
+
+        .main-content::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: inherit;
+            z-index: -2;
+            transition: filter 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .main-content:hover::before {
+            filter: grayscale(1) contrast(1.3) brightness(0.9);
+        }
+
+        .page-title {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: 0.5rem;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 3rem;
+            margin-top: 0; /* Removed top margin since navbar is not absolute */
+            text-shadow: 0 0 15px rgba(200, 150, 255, 0.3);
+        }
+
+        .cards-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            width: 100%;
+            max-width: 1200px;
+            perspective: 1500px;
+            margin-bottom: 2rem; /* Add some space below cards */
+        }
+
+        .card {
+            position: relative;
+            height: 65vh;
+            min-height: 450px;
+            width: 100px; /* Ancho inicial */
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            filter: grayscale(100%) brightness(0.9);
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            text-decoration: none;
+            color: white;
+            flex-shrink: 0; /* Prevent cards from shrinking excessively */
+        }
+
+        .card-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: -1;
+        }
+
+        #card-policia .card-image { object-position: 55% center; }
+
+        .card-title {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .cards-container:hover .card {
+            filter: grayscale(100%) brightness(0.6);
+        }
+
+        .cards-container .card:hover {
+            width: 350px;
+            filter: grayscale(0%) brightness(1);
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 900px) {
+            .navbar {
+                flex-direction: column; /* Stack items vertically */
+                gap: 1rem;
+                padding: 1rem;
+                width: 98%;
+                border-radius: 20px; /* Smaller radius on small screens */
+            }
+
+            .nav-links {
+                flex-direction: column; /* Stack links vertically */
+                gap: 0.5rem;
+            }
+
+            .nav-links:last-child { /* The right group with buttons */
+                 flex-direction: row; /* Keep buttons side-by-side */
+                 gap: 0.5rem;
+            }
+
+            .main-content {
+                 padding-top: calc(1rem + 60px); /* Adjust padding top for smaller navbar */
+                 min-height: calc(100vh - 60px);
+            }
+
+            .page-title {
+                font-size: 2rem; /* Smaller title on small screens */
+                letter-spacing: 0.2rem;
+                margin-bottom: 2rem;
+            }
+
+            .cards-container {
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: stretch; /* Stretch cards to fit width */
+            }
+            .card {
+                width: auto; /* Auto width to fit container */
+                height: 150px;
+                min-height: 150px;
+            }
+             .cards-container .card:hover {
+                height: 250px;
+                width: auto; /* Keep auto width */
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col">
+    <!-- Barra de Navegación -->
+    <nav class="navbar">
+        <a href="../index.html" class="logo-link">
+            <img src="../img/logo.png" alt="Creativos RP Logo" class="logo-small">
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">
+                <img src="../img/1.png" alt="Icono Inicio" class="icon-img">Inicio
+            </a>
+            <a href="carto.html" class="nav-link">
+                <img src="../img/2.png" alt="Icono Aplicaciones" class="icon-img">Aplicaciones
+            </a>
+        </div>
+        <!-- Structure for Discord and Whitelist buttons -->
+        <div class="nav-links">
+             <a href="https://discord.gg/yefznYSch3" class="discord-btn-wrapper">
+          <img src="../img/3.png" alt="Discord Icon" class="icon-img">
+            </a>
+            <a href="preguntas wl.html" class="whitelist-btn">Whitelist Entrada</a>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        <h1 class="page-title">Aplicaciones</h1>
+
+        <div class="cards-container">
+            <!-- Tarjetas a la Izquierda -->
+            <a href="pregunta policial.html" class="card" id="card-policia">
+                <img src="img3/img-police.png" alt="Personaje Policía" class="card-image">
+                <h2 class="card-title">Policía</h2>
+            </a>
+            <a href="#" class="card" id="card-medico">
+                <img src="img3/img medico.png" alt="Personaje Médico" class="card-image">
+                <h2 class="card-title">Médico</h2>
+            </a>
+
+            <!-- Tarjeta Central -->
+            <a href="preguntas wl.html" class="card" id="card-whitelist">
+                <img src="img3/WLL.png" alt="Personaje Whitelist" class="card-image">
+                <h2 class="card-title">Whitelist</h2>
+            </a>
+
+            <!-- Tarjetas a la Derecha -->
+            <a href="preguntas soporte.html" class="card" id="card-staff">
+                <img src="../img3/img staff.png" alt="Personaje Staff" class="card-image">
+                <h2 class="card-title">Staff</h2>
+            </a>
+
+        </div>
+    </main>
+
+    <!-- Note: There was no separate footer structure in the original carto.html,
+         so I am not including one here to match the provided code.
+         If you intended to have the same footer as the index page,
+         you would need to add that HTML structure here as well. -->
+
+</body>
+</html>
